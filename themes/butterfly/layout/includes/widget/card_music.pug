@@ -1,0 +1,51 @@
+//- 侧边栏微型音乐播放器（歌单定义在 source/_data/music.yml）
+- const musicData = site.data.music || {}
+- const musicPlaylist = Array.isArray(musicData.playlist) ? musicData.playlist.filter(item => item && item.src) : []
+if musicPlaylist.length
+  - const musicDefaultCover = url_for('/music/cover-default.svg')
+  - const musicFirst = musicPlaylist[0]
+  - const musicFirstCover = url_for(musicFirst.cover || '/music/cover-default.svg')
+  - const musicJson = JSON.stringify(musicPlaylist.map(item => ({ title: item.title || '', artist: item.artist || '', src: url_for(item.src), cover: url_for(item.cover || '/music/cover-default.svg') })))
+  .card-widget.card-music
+    .music-player(data-music-player data-default-cover=musicDefaultCover)
+      script.music-playlist(type='application/json')!= musicJson.split('<').join('\\u003c')
+      .music-player__main
+        .music-player__cover
+          img.music-cover(src=musicFirstCover alt=(musicFirst.title || '') loading='lazy' draggable='false')
+        .music-player__info
+          .music-player__title-row
+            .music-player__title= musicFirst.title || ''
+            span.music-player__eq(aria-hidden='true')
+              i
+              i
+              i
+          .music-player__meta
+            .music-player__artist= musicFirst.artist || ''
+            span.music-player__time(aria-hidden='true') 0:00 / 0:00
+          .music-player__controls
+            button.music-btn(type='button' data-mp-action='prev' aria-label='上一首' title='上一首')
+              i.fas.fa-backward(aria-hidden='true')
+            button.music-btn.music-btn--play(type='button' data-mp-action='toggle' aria-label='播放' title='播放')
+              i.fas.fa-play(aria-hidden='true')
+            button.music-btn(type='button' data-mp-action='next' aria-label='下一首' title='下一首')
+              i.fas.fa-forward(aria-hidden='true')
+            button.music-btn.music-btn--list(type='button' data-mp-action='playlist' aria-label='歌曲列表' title='歌曲列表' aria-expanded='false')
+              i.fas.fa-list-ul(aria-hidden='true')
+      input.music-player__seek(type='range' min='0' max='100' step='0.1' value='0' aria-label='播放进度' title='拖动调整进度' disabled)
+      .music-player__volume-row
+        button.music-btn.music-btn--mute(type='button' data-mp-action='mute' aria-label='静音' title='静音')
+          i.fas.fa-volume-high(aria-hidden='true')
+        input.music-player__volume(type='range' min='0' max='100' step='1' value='100' aria-label='音量' title='调整音量')
+        span.music-player__volume-value(aria-hidden='true') 100%
+      .music-player__playlist(hidden)
+        ol.music-player__songs
+          each song, index in musicPlaylist
+            - const songTitle = song.title || ''
+            - const songArtist = song.artist || ''
+            - const songCover = url_for(song.cover || '/music/cover-default.svg')
+            li
+              button.music-player__song(type='button' data-mp-action='select' data-mp-index=index aria-label='播放 ' + (songTitle || '歌曲'))
+                img.music-player__song-cover(src=songCover alt='' loading='lazy' draggable='false')
+                span.music-player__song-text
+                  span.music-player__song-title=songTitle
+                  span.music-player__song-artist=songArtist

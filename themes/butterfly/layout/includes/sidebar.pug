@@ -15,4 +15,6 @@ if theme.menu
           .headline= _p('aside.categories')
           .length-num= site.categories.length
 
+      != partial('includes/widget/card_music', {}, { cache: true })
+
       != partial('includes/header/menu_item', {}, { cache: true })

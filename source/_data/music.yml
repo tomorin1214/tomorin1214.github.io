@@ -1,0 +1,28 @@
+# 侧边栏微型音乐播放器的歌单
+# 音频 / 封面放在 source/music/ 下，src 与 cover 写站点根路径即可。
+# cover 可以省略，省略时使用 /music/cover-default.svg。
+playlist:
+  - title: "月姫：re"
+    artist: "芳賀敬太"
+    src: "/music/月姫：re - 芳賀敬太.mp3"
+    cover: "/music/月姫：re.jpg"
+  - title: "黑夜问白天"
+    artist: "林俊杰"
+    src: "/music/林俊杰 - 黑夜问白天.mp3"
+  - title: "Lemon"
+    artist: "米津玄師"
+    src: "/music/米津玄師 - Lemon.mp3"
+  - title: "アメヲマツ、"
+    artist: "美波"
+    src: "/music/美波 - アメヲマツ、.mp3"
+  - title: "カワキヲアメク"
+    artist: "美波"
+    src: "/music/美波 - カワキヲアメク.mp3"
+  - title: "久遠寺有珠"
+    artist: "深澤秀行"
+    src: "/music/久遠寺有珠 - 深澤秀行.mp3"
+    cover: "/music/久遠寺有珠.jpg"
+  - title: "午後の眠り"
+    artist: "深澤秀行"
+    src: "/music/午後の眠り - 深澤秀行.mp3"
+    cover: "/music/午後の眠り.jpg"
